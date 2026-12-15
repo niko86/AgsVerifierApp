@@ -30,6 +30,10 @@ namespace AgsVerifierLibrary
             ProcessAgsFile processAgsFile = new(Ags, Errors, stdDictionary);
             await Task.Run(() => processAgsFile.Process(stream));
 
+            // Testing a new csv library
+            //ProcessAgsFileSylvan processAgsFile = new(Ags, Errors, stdDictionary);
+            //await Task.Run(() => processAgsFile.Process(stream));
+
             PerFileRules fileRules = new(Ags, Errors, stdDictionary);
             await Task.Run(() => fileRules.Process());
 

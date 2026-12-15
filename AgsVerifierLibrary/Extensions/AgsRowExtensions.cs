@@ -3,6 +3,7 @@ using AgsVerifierLibrary.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using static AgsVerifierLibrary.Enums.EnumTools;
 
 namespace AgsVerifierLibrary.Extensions
@@ -36,7 +37,7 @@ namespace AgsVerifierLibrary.Extensions
 
         public static bool Contains(this AgsRow row, string key, string filter)
         {
-            return row[key].ToString().Contains(filter, StringComparison.InvariantCultureIgnoreCase);
+            return row[key].Contains(filter, StringComparison.InvariantCultureIgnoreCase);
         }
 
         public static string ToStringByStatus(this AgsRow row, AgsStatus status)
@@ -48,13 +49,14 @@ namespace AgsVerifierLibrary.Extensions
             else if (status is AgsStatus.REQUIRED)
             {
                 List<string> temp = new();
+                StringBuilder sb = new();
 
                 for (int i = 0; i < row.Count(); i++)
                 {
                     if (row.Group[i].Status is null) // Skips index and heading column, inelegant?
                         continue;
 
-                    if (row.Group[i].Status.Contains(FastStr(AgsStatus.REQUIRED)) && string.IsNullOrWhiteSpace(row[i].ToString()))
+                    if (row.Group[i].Status ==FastStr(status) && string.IsNullOrWhiteSpace(row[i]))
                     {
                         temp.Add("???");
                         continue;
@@ -62,10 +64,8 @@ namespace AgsVerifierLibrary.Extensions
 
                     temp.Add(row[i].ToString());
                 }
-
                 return string.Join('|', temp);
             }
-
             return row.ToString();
         }
 
@@ -77,7 +77,7 @@ namespace AgsVerifierLibrary.Extensions
             {
                 try
                 {
-                    temp.Add(row[item].ToString());
+                    temp.Add(row[item]);
                 }
                 catch (Exception)
                 {

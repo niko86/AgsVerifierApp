@@ -206,7 +206,7 @@ namespace AgsVerifierLibrary.Rules
 
             var rawSplit = _regexCsvRowSplit.Split(csv.Parser.RawRecord.TrimEnd());
 
-            bool containsOrphanQuotes = csv.Parser.Record.Count(r => r.Contains('"')) / 2 > 0;
+            bool containsOrphanQuotes = csv.Parser.Record.Where(r => r.Contains('"')).Count() / 2 > 0;
 
             if (containsOrphanQuotes)
             {

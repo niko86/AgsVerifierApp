@@ -11,12 +11,12 @@ namespace AgsVerifierLibrary.Extensions
     {
         public static bool Contains(this IEnumerable<RuleError> errors, string text)
         {
-            return errors.Any(e => e.RuleName == text);
+            return errors.Where(e => e.RuleName == text).Any();
         }
 
         public static bool Contains(this IEnumerable<RuleError> errors, int id)
         {
-            return errors.Any(e => e.RuleId == id);
+            return errors.Where(e => e.RuleId == id).Any();
         }
     }
 }

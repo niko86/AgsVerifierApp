@@ -16,7 +16,8 @@ namespace AgsVerifierLibrary.Extensions
         public static void SetColumnDescriptor(this AgsColumn column, AgsDescriptor descriptor, string value)
         {
             _columnProperties
-                .FirstOrDefault(p => p.Name.ToUpper() ==  FastStr(descriptor))
+                .Where(p => p.Name.ToUpper() ==  FastStr(descriptor))
+                .FirstOrDefault()
                 .SetValue(column, value, null);
         }
 

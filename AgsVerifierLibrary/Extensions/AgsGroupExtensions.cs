@@ -15,33 +15,27 @@ namespace AgsVerifierLibrary.Extensions
 
         public static IEnumerable<AgsColumn> ColumnsByStatus(this AgsGroup group, AgsStatus status)
         {
-            return group.Columns
-                .Where(c =>
-                    c.Status is not null
-                    && c.Status.Contains(FastStr(status), StringComparison.InvariantCultureIgnoreCase));
+            return group.Columns.Where(c => c.Status is not null && c.Status == FastStr(status));
         }
 
         public static IEnumerable<AgsColumn> ColumnsByType(this AgsGroup group, AgsDataType dataType)
         {
-            return group.Columns
-                .Where(c =>
-                    c.Type is not null
-                    && c.Type.Contains(FastStr(dataType), StringComparison.InvariantCultureIgnoreCase));
+            return group.Columns.Where(c => c.Type is not null && c.Type == FastStr(dataType));
         }
 
         public static void SetGroupDescriptorRowNumber(this AgsGroup group, AgsDescriptor descriptor, int value)
         {
             _groupProperties
-                .FirstOrDefault(p => p.Name
-                    .Contains(FastStr(descriptor) + "Row", StringComparison.InvariantCultureIgnoreCase))
+                .Where(p => p.Name == FastStrCamelRow(descriptor))
+                .FirstOrDefault()
                 .SetValue(group, value, null);
         }
 
         public static int GetGroupDescriptorRowNumber(this AgsGroup group, AgsDescriptor descriptor)
         {
             return (int)_groupProperties
-                .FirstOrDefault(p => p.Name
-                    .Contains(FastStr(descriptor) + "Row", StringComparison.InvariantCultureIgnoreCase))
+                .Where(p => p.Name == FastStrCamelRow(descriptor))
+                .FirstOrDefault()
                 .GetValue(group);
         }
 
@@ -62,8 +56,8 @@ namespace AgsVerifierLibrary.Extensions
             string[] exclusions = new string[] { string.Empty, null, "Index", "HEADING" };
 
             PropertyInfo propertyInfo = _columnProperties
-                .FirstOrDefault(p => p.Name
-                    .Contains(FastStr(descriptor), StringComparison.InvariantCultureIgnoreCase));
+                .Where(p => p.Name == FastStrCamel(descriptor))
+                .FirstOrDefault();
 
             return group.Columns.Where(g => !exclusions.Contains(g.Heading)).Select(x => propertyInfo.GetValue(x).ToString());
         }

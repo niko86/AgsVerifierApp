@@ -97,5 +97,43 @@ namespace AgsVerifierLibrary.Enums
                     throw new ArgumentOutOfRangeException(nameof(version), version, null);
             }
         }
+
+        public static string FastStrCamel(AgsDescriptor descriptor)
+        {
+            switch (descriptor)
+            {
+                case AgsDescriptor.GROUP:
+                    return "Group";
+                case AgsDescriptor.HEADING:
+                    return "Heading";
+                case AgsDescriptor.UNIT:
+                    return "Unit";
+                case AgsDescriptor.TYPE:
+                    return "Type";
+                case AgsDescriptor.DATA:
+                    return "Data";
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(descriptor), descriptor, null);
+            }
+        }
+
+        public static string FastStrCamelRow(AgsDescriptor descriptor)
+        {
+            switch (descriptor)
+            {
+                case AgsDescriptor.GROUP:
+                    return "GroupRow";
+                case AgsDescriptor.HEADING:
+                    return "HeadingRow";
+                case AgsDescriptor.UNIT:
+                    return "UnitRow";
+                case AgsDescriptor.TYPE:
+                    return "TypeRow";
+                case AgsDescriptor.DATA:
+                    return "DataRow";
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(descriptor), descriptor, null);
+            }
+        }
     }
 }

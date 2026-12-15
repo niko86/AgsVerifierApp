@@ -202,7 +202,7 @@ namespace AgsVerifierLibrary.Rules
 
             foreach (var groupHeading in groupHeadings)
             {
-                if (groupHeadings.Count(h => h == groupHeading) > 1)
+                if (groupHeadings.Where(h => h == groupHeading).Count() > 1)
                 {
                     _errors.Add(new RuleError()
                     {
@@ -447,7 +447,7 @@ namespace AgsVerifierLibrary.Rules
                             continue;
                         }
 
-                        int count = linkedGroupRecords.Count(l => l.Contains(row[colRef].ToString()[4..]));
+                        int count = linkedGroupRecords.Where(l => l.Contains(row[colRef].ToString()[4..])).Count();
 
                         if (count == 0)
                         {

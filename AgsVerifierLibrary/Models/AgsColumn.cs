@@ -20,7 +20,7 @@ namespace AgsVerifierLibrary.Models
         [JsonProperty]
         public string Unit { get; set; }
         [JsonProperty]
-        public List<dynamic> Data { get; set; } = new();
+        public List<string> Data { get; set; } = new();
 
         private AgsGroup _group;
         public AgsGroup Group
